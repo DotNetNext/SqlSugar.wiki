@@ -9,4 +9,4 @@
                 //db.FalseDelete<school>("is_del", 100);
                 //等同于 update school set is_del=0 where id in(100)
                 //db.FalseDelete<school>("is_del", it=>it.id==100);
-            }
+}
