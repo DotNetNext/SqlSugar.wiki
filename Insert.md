@@ -1,4 +1,7 @@
-`  using (SqlSugarClient db = SugarDao.GetInstance())//开启数据库连接
+`  
+ protected void Page_Load(object sender, EventArgs e)
+        {
+            using (SqlSugarClient db = SugarDao.GetInstance())//开启数据库连接
             {
                 Student s = new Student()
                 {
@@ -22,4 +25,5 @@
 
                 db.InsertRange(list); //批量插入
             }
-        }`
+        }
+`
