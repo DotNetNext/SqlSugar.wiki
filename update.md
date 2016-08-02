@@ -1,4 +1,4 @@
-//指定列更新
+ 
                 db.Update<School>(new { name = "蓝翔2" }, it => it.id == id);
                 db.Update<School, int>(new { name = "蓝翔2" }, 1, 3, 12);
                 db.Update<School, string>(new { name = "蓝翔2" }, new string[] { "1", "2" });
@@ -22,4 +22,4 @@
 
                 //CreateTime将不会被更新
                 db.Update(updObj);
-                //以前实现这种更新需要用指定列的方式实现，现在就简单多了。
+                 
