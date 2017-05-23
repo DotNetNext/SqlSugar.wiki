@@ -1,6 +1,6 @@
     `  SqlSugarClient db = new SqlSugarClient(new AttributeConfig() { ConnectionString = Config.ConnectionString, DbType = DbType.SqlServer, IsAutoCloseConnection = true, EntityNamespace= "OrmTest.Models" });`
 
-`
+```c
    [SugarTable("STudent")]
     public class Student
     {
@@ -12,4 +12,4 @@
         [SugarColumn(IsIgnore=true)]
         public int TestId { get; set; }
     }
-`
+```
