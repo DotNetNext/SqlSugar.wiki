@@ -1,4 +1,4 @@
-# 1 Clean MODEL
+# 1 Clean Model
 
 You do not need to set properties ,ORM reads these Info from system tables
 
