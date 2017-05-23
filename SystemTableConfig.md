@@ -28,3 +28,7 @@ db.MappingTables.Add("School","Ado_Student")
 # 3.MappingColumnList
 Property name and column name do not have the same name   属性和列名称不一样
 db.MappingColumnList.Add(xx,xx,xx)
+
+# 4.IgnoreComumnList
+Unnecessary attributes 
+db.IgnoreComumnList.Add(xx,xx)
