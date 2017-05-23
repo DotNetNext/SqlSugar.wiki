@@ -1,4 +1,4 @@
-# 1 Clean Model
+# 1. Clean Model
 
 You do not need to set properties ,ORM reads these Info from system tables
 
@@ -20,3 +20,6 @@ You do not need to set properties ,ORM reads these Info from system tables
         public string Name { get; set; }
     }
 ```
+
+# 2.Class and table do not have the same name 表名和类名不一样
+MappingTables.Add("School","Ado_Student")
