@@ -22,5 +22,9 @@ You do not need to set properties ,ORM reads these Info from system tables
 ```
 
 # 2.MappingTables
-Class and table do not have the same name 表名和类名不一样
+Class name and table name do not have the same name 表名和类名不一样
 db.MappingTables.Add("School","Ado_Student")
+
+# 3.MappingColumnList
+Property name and column name do not have the same name   属性和列名称不一样
+db.MappingColumnList.Add(xx,xx,xx)
