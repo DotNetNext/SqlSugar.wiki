@@ -10,6 +10,13 @@ You do not need to set properties ,ORM reads these Info from system tables
         [SugarColumn(IsPrimaryKey = true, IsIdentity = true)]
         public int Id { get; set; }
         public string Name { get; set; }
-        public virtual List<Student> Students { get; set; }
+    }
+```
+### That's ok
+```c
+    public class School
+    {
+        public int Id { get; set; }
+        public string Name { get; set; }
     }
 ```
