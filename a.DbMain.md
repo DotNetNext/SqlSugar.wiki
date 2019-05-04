@@ -30,4 +30,14 @@ foreach (var table in tables)
 | CreateTable |  Create  table  | bool |
 | AddColumn |  Add  column  | bool |
 | UpdateColumn |  Update  column  | bool |
+| AddPrimaryKey |  Add primary key  | bool |
+| DropConstraint |  Drop constraint  | bool |
+| BackupDataBase | Backup dataBase  | bool |
+| DropColumn |Drop column  | bool |
+| RenameColumn |Rename column  | bool |
+| AddTableRemark |Add table remark | bool |
+| AddColumnRemark |Add column remark | bool |
+| DeleteColumnRemark |delete column remark | bool |
+| DeleteColumnRemark |delete column remark | bool |
+| RenameTable |Rename table  | bool |
  
