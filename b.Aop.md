@@ -1,6 +1,6 @@
 ## 1.use case
 ```cs
-private SqlSugarClient GetInstance()
+public  SqlSugarClient GetInstance()
 {
     SqlSugarClient db = new SqlSugarClient(new ConnectionConfig()
         {
@@ -17,6 +17,9 @@ private SqlSugarClient GetInstance()
     };
     return db;
 }
+
+var db=GetInstance();
+db.Queryable<T>().ToList();//Will enter the event
 ```
 
 
