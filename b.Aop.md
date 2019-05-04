@@ -58,12 +58,11 @@ db.Aop.OnDiffLogEvent = it =>
 };
  
  
-            var id = db.Insertable(new Student() { Name = "beforeName" })
+db.Insertable(new Student() { Name = "beforeName" })
             .EnableDiffLogEvent(new {  title="add student"})
             .ExecuteReturnIdentity();
  
- 
-            db.Updateable<Student>(new Student()
+db.Updateable<Student>(new Student()
             {
                 Id = id,
                 CreateTime = DateTime.Now,
@@ -74,7 +73,7 @@ db.Aop.OnDiffLogEvent = it =>
             .ExecuteCommand();
  
  
-            db.Deleteable<Student>(id)
+ db.Deleteable<Student>(id)
             .EnableDiffLogEvent(new { title = "delete student" })
             .ExecuteCommand();
 ```
