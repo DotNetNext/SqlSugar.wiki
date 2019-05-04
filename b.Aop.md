@@ -1,4 +1,6 @@
-## 1.Frequently used events
+## 1.use case
+
+## 2.Frequently used events
 ```
 db.Aop.OnLogExecuted = (sql, pars) => //SQL executed event
 {
