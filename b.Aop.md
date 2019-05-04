@@ -42,3 +42,39 @@ db.Aop.OnExecutingChangeSql = (sql, pars) => //SQL executing event (pre-executio
     return new KeyValuePair<string, SugarParameter[]>(sql,pars);
 };
 ```
+## 3.Get data changes
+```cs
+db.Aop.OnDiffLogEvent = it =>
+{
+                var editBeforeData = it.BeforeData;
+                var editAfterData = it.AfterData;
+                var sql = it.Sql;
+                var parameter = it.Parameters;
+                var data = it.BusinessData;
+                var time = it.Time;
+                var  diffType=it.DiffType;//enum insert 、update and delete  
+                 
+                //Write logic
+};
+ 
+ 
+            var id = db.Insertable(new Student() { Name = "beforeName" })
+            .EnableDiffLogEvent(new {  title="add student"})
+            .ExecuteReturnIdentity();
+ 
+ 
+            db.Updateable<Student>(new Student()
+            {
+                Id = id,
+                CreateTime = DateTime.Now,
+                Name = "afterName",
+                SchoolId = 2
+            })
+            .EnableDiffLogEvent(new { title = "update Student", Modular = 1, Operator = "admin" })
+            .ExecuteCommand();
+ 
+ 
+            db.Deleteable<Student>(id)
+            .EnableDiffLogEvent(new { title = "delete student" })
+            .ExecuteCommand();
+```
