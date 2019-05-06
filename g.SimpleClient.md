@@ -23,6 +23,16 @@ public class DbContext
         }
         public SimpleClient<Order> OrderDb => new SimpleClient<Order>(Db);
         public SimpleClient<OrderItem> OrderItemDb => new SimpleClient<OrderItem>(Db);
+} 
+public class Order
+{
+        [SqlSugar.SugarColumn(IsPrimaryKey = true, IsIdentity = true)]
+        public int Id { get; set; }
+
+        public string Name { get; set; }
+        public decimal Price { get; set; }
+        [SqlSugar.SugarColumn(IsNullable =true)]
+        public DateTime CreateTime { get; set; }
 }
 ````
 ## Use DbContext
