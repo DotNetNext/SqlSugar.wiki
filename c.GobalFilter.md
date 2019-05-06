@@ -1,4 +1,4 @@
-##1.Create Filters
+## 1.Create Filters
 ```cs
    public static SqlSugarClient GetInstance()
    {
@@ -38,7 +38,7 @@
             return db;
     }
 ```
-## 2.Result
+## 2.Example
 ```cs
 var sql = db.Queryable<Order>().ToSql();//single table filter
 //SELECT [Id],[Name],[Price],[CreateTime] FROM [Order]  WHERE  isDelete=0 
