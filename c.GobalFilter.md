@@ -4,7 +4,7 @@
    {
             SqlSugarClient db = new SqlSugarClient(new ConnectionConfig() { DbType = DbType.SqlServer, ConnectionString = Config.ConnectionString, IsAutoCloseConnection = true });
 
-            //single table query gobal filter
+            //Single table query gobal filter
             db.QueryFilter.Add(new SqlFilterItem()
             {
                 FilterValue = filterDb =>
