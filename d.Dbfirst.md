@@ -28,11 +28,6 @@ db.DbFirst.Where(it => it.ToLower().StartsWith("view")).CreateClassFile("c:\\Dem
 #### 3.Create SqlSugar Attribute
 ```cs
 db.DbFirst.IsCreateAttribute().CreateClassFile("c:\\Demo\\5", "Models");
-```
-#### 5.Create database default value
-
-```cs
-db.DbFirst.IsCreateDefaultValue().CreateClassFile("c:\\Demo\\6", "Demo.Models");
 using System;
 using System.Linq;
 using System.Text;
@@ -81,6 +76,12 @@ namespace Models
 
     }
 }
+
+```
+#### 5.Create database default value
+
+```cs
+db.DbFirst.IsCreateDefaultValue().CreateClassFile("c:\\Demo\\6", "Demo.Models");
 
 ```
 #### 6.Rewrite template
