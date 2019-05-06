@@ -40,12 +40,12 @@
 ```
 ## 2.Result
 ```cs
-var sql = db.Queryable<Order>().ToSql();
+var sql = db.Queryable<Order>().ToSql();//single table filter
 //SELECT [Id],[Name],[Price],[CreateTime] FROM [Order]  WHERE  isDelete=0 
 Console.WriteLine(sql);
 
 
-var sql2 = db.Queryable<Order,OrderItem>((main,ot)=> main.Id==ot.OrderId).ToSql();
+var sql2 = db.Queryable<Order,OrderItem>((main,ot)=> main.Id==ot.OrderId).ToSql();//multi table filter
 //SELECT [Id],[Name],[Price],[CreateTime] FROM [Order] main  ,[OrderDetail]  ot  WHERE ( [main].[Id] = [ot].[OrderId] )  AND  main.isDelete=0 
 Console.WriteLine(sql2);
 
