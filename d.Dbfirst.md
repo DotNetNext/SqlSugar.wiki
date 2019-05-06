@@ -64,4 +64,56 @@ foreach (var item in db.DbMaintenance.GetTableInfoList())
                 }
 }
 db.DbFirst.IsCreateAttribute().CreateClassFile("c:\\Demo\\8", "Models");
+using System;
+using System.Linq;
+using System.Text;
+using SqlSugar;
+
+namespace Models
+{
+    ///<summary>
+    ///
+    ///</summary>
+    [SugarTable("Order")]
+    public partial class ORDER
+    {
+           public ORDER(){
+
+
+           }
+           /// <summary>
+           /// Desc:
+           /// Default:
+           /// Nullable:False
+           /// </summary>           
+           [SugarColumn(IsPrimaryKey=true,IsIdentity=true,ColumnName="Id")]
+           public int ID {get;set;}
+
+           /// <summary>
+           /// Desc:
+           /// Default:
+           /// Nullable:False
+           /// </summary>           
+           [SugarColumn(ColumnName="Name")]
+           public string NAME {get;set;}
+
+           /// <summary>
+           /// Desc:
+           /// Default:
+           /// Nullable:False
+           /// </summary>           
+           [SugarColumn(ColumnName="Price")]
+           public decimal PRICE {get;set;}
+
+           /// <summary>
+           /// Desc:
+           /// Default:
+           /// Nullable:True
+           /// </summary>           
+           [SugarColumn(ColumnName="CreateTime")]
+           public DateTime? CREATETIME {get;set;}
+
+    }
+}
+
 ```
