@@ -27,7 +27,10 @@ db.DbFirst.Where(it => it.ToLower().StartsWith("view")).CreateClassFile("c:\\Dem
 
 #### 3.Create SqlSugar Attribute
 ```cs
+
 db.DbFirst.IsCreateAttribute().CreateClassFile("c:\\Demo\\5", "Models");
+
+
 using System;
 using System.Linq;
 using System.Text;
