@@ -28,7 +28,7 @@
             //Specific filters
             db.QueryFilter.Add(new SqlFilterItem()
             {
-                FilterName= "Myfilter",
+                FilterName= "Myfilter",// Name
                 FilterValue = filterDb =>
                 {
                     //Writable logic
