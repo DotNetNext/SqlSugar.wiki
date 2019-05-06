@@ -1,1 +1,53 @@
-1
+#### 1.Create SqlSugarClient
+```cs
+SqlSugarClient db = new SqlSugarClient(new ConnectionConfig()
+            {
+                DbType = DbType.SqlServer,
+                ConnectionString = Config.ConnectionString,
+                InitKeyType = InitKeyType.Attribute,
+                IsAutoCloseConnection = true
+            });
+```
+
+#### 2.Simple 
+```cs
+db.DbFirst.CreateClassFile("c:\\Demo\\1", "Models");
+```
+
+#### 3.Screen tables
+```cs
+db.DbFirst.Where("Student").CreateClassFile("c:\\Demo\\2", "Models");
+
+
+db.DbFirst.Where(it => it.ToLower().StartsWith("view")).CreateClassFile("c:\\Demo\\3", "Models");
+
+
+db.DbFirst.Where(it => it.ToLower().StartsWith("view")).CreateClassFile("c:\\Demo\\4", "Models");
+```
+
+#### 3.Create SqlSugar Attribute
+```cs
+db.DbFirst.IsCreateAttribute().CreateClassFile("c:\\Demo\\5", "Models");
+```
+#### 5.Create database default value
+
+```cs
+db.DbFirst.IsCreateDefaultValue().CreateClassFile("c:\\Demo\\6", "Demo.Models");
+
+```
+#### 6.Rewrite template
+```cs
+db.DbFirst. SettingClassTemplate(old => { return old;})
+            .SettingNamespaceTemplate(old =>{ return old;})
+            .SettingPropertyDescriptionTemplate(old =>
+            {
+                return @"           /// <summary>
+                /// Desc_New:{PropertyDescription}
+                /// Default_New:{DefaultValue}
+                    /// Nullable_New:{IsNullable}
+                    /// </summary>";
+            })
+            .SettingPropertyTemplate(old =>{return old;})
+            .SettingConstructorTemplate(old =>{return old; })
+        .CreateClassFile("c:\\Demo\\7");
+```
