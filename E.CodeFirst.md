@@ -21,13 +21,13 @@ db.CodeFirst.InitTables(typeof(CodeFirstTable1));//Create table
 | IsPrimaryKey  | Create primaryKey |
 | ColumnName| Custom database column name|
 | IsIgnore| Ignore property|
-| IsOnlyIgnoreInsert| insert Ignore property |
+| IsOnlyIgnoreInsert| Insert Ignore property |
 | ColumnDescription| Create column description|
-| Length| column  length|
-| IsNullable| column  is nullable|
+| Length| Column  length|
+| IsNullable| Column  is nullable|
 | DecimalDigits| decimal(18,2) length=18,DecimalDigits=2 |
-| OracleSequenceName| equivalent to identity column |
-|OldColumnName| alert column name，Look at the following examples |
+| OracleSequenceName| Equivalent to identity column |
+|OldColumnName| Alert column name，Look at the following examples |
  ```cs
 [SugarColumn( OldColumnName ="Name")]
 public string  NewName { get; set; }
