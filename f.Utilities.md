@@ -12,7 +12,7 @@ var list = db.Utilities.DataTableToList(datatable);
 |TranslateCopy||T|          
 |DeserializeObject||T| 
 |DataTableToDynamic||dynamic| 
-|DataTableToDynamic||List<T>| 
+|DataTableToList||List<T>| 
 |DataTableToDictionary||Dictionary<string, object>| 
 |RemoveCacheAll|||         
 |PageEach|||     
