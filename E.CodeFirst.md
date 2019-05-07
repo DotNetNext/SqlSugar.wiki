@@ -27,13 +27,13 @@ db.CodeFirst.InitTables(typeof(CodeFirstTable1));//Create table
 | IsNullable| column  is nullable|
 | DecimalDigits| decimal(18,2) length=18,DecimalDigits=2 |
 | OracleSequenceName| equivalent to identity column |
-|OldColumnName|
+|OldColumnName| Look at the following examples |
  ```cs
 Modify property name alert column name
   public string Name { get; set; }
  [SugarColumn( OldColumnName ="Name")]
  ```
-|
+
 
 
 ## SugarTable attribute Description
