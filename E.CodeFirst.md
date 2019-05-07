@@ -1,6 +1,7 @@
  Generating database tables based on entities
-```cs
+
 ## SugarColumn attribute Description
+```cs
 public class CodeFirstTable1
 {
         [SugarColumn(IsIdentity = true, IsPrimaryKey = true)]
