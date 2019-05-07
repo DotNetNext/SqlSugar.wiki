@@ -1,5 +1,6 @@
-## Generating database tables based on entities
+ Generating database tables based on entities
 ```cs
+## SugarColumn attribute Description
 public class CodeFirstTable1
 {
         [SugarColumn(IsIdentity = true, IsPrimaryKey = true)]
@@ -14,7 +15,6 @@ public class CodeFirstTable1
 db.CodeFirst.InitTables(typeof(CodeFirstTable1));//Create table
 ```
 
-## SugarColumn attribute Description
 | IsIdentity | Create identity |
 |--------------- |--------------- |
 | IsPrimaryKey  | Create primaryKey |
