@@ -1,4 +1,6 @@
 Some common functions
+
+### Use case
 ```cs
 var list = db.Utilities.DataTableToList(datatable);
 ```
