@@ -14,5 +14,5 @@ var list = db.Utilities.DataTableToList(datatable);
 |DataTableToDynamic||dynamic| 
 |DataTableToList||List<T>| 
 |DataTableToDictionary||Dictionary<string, object>| 
-|RemoveCacheAll|||         
+|RemoveCacheAll|Clear the cache in ORM||         
 |PageEach|||     
