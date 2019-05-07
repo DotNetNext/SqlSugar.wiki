@@ -15,4 +15,4 @@ var list = db.Utilities.DataTableToList(datatable);
 |DataTableToList||List<T>| 
 |DataTableToDictionary||Dictionary<string, object>| 
 |RemoveCacheAll|Clear the cache in ORM||         
-|PageEach|||     
+|PageEach|Memory Page||     
