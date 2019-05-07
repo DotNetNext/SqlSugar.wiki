@@ -29,6 +29,8 @@ db.CodeFirst.InitTables(typeof(CodeFirstTable1));//Create table
 
 ## SugarTable attribute Description
 ```cs
+db.CodeFirst.InitTables(typeof(CodeFirstTable));
+
 [SugarTable("CodeFirstTable2",TableDescription = "TableDescription")]
 public class CodeFirstTable
 {
