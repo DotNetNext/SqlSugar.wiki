@@ -1,3 +1,4 @@
+## Generating database tables based on entities
 ```cs
 public class CodeFirstTable1
 {
