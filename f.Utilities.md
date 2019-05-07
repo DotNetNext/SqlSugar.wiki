@@ -16,3 +16,12 @@ var list = db.Utilities.DataTableToList(datatable);
 |DataTableToDictionary||Dictionary<string, object>| 
 |RemoveCacheAll|Clear the cache in ORM||         
 |PageEach|Memory Page||     
+
+### PageEach
+````cs
+List<int> ids = Enumerable.Range(1, 100000).ToList();
+db.Utilities.PageEach(ids, 10, list =>
+{
+  //list.Count()==10
+});
+````
