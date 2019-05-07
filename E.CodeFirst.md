@@ -13,3 +13,16 @@ public class CodeFirstTable1
 
 db.CodeFirst.InitTables(typeof(CodeFirstTable1));//Create table
 ```
+
+## SugarColumn Attribute Description
+| IsIdentity | Create identity |
+| IsPrimaryKey  | Create primaryKey |
+| ColumnName| Custom database column name|
+| IsIgnore| Ignore property|
+| IsOnlyIgnoreInsert| insert Ignore property |
+| ColumnDescription| Create column description|
+| Length| column  length|
+| IsNullable| column  is nullable|
+| DecimalDigits| decimal(18,2) length=18,DecimalDigits=2 |
+| OracleSequenceName| equivalent to identity column |
+
