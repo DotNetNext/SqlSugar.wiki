@@ -14,7 +14,7 @@ public class CodeFirstTable1
 db.CodeFirst.InitTables(typeof(CodeFirstTable1));//Create table
 ```
 
-## SugarColumn Attribute Description
+## SugarColumn attribute Description
 | IsIdentity | Create identity |
 |--------------- |--------------- |
 | IsPrimaryKey  | Create primaryKey |
