@@ -27,3 +27,12 @@ db.CodeFirst.InitTables(typeof(CodeFirstTable1));//Create table
 | DecimalDigits| decimal(18,2) length=18,DecimalDigits=2 |
 | OracleSequenceName| equivalent to identity column |
 
+## SugarTable attribute Description
+```cs
+[SugarTable("CodeFirstTable2",TableDescription = "TableDescription")]
+public class CodeFirstTable
+{
+   [SugarColumn(IsPrimaryKey = true)]
+   public Guid Id { get; set; }
+}
+```
