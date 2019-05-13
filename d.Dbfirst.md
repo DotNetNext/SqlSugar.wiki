@@ -179,13 +179,13 @@ namespace Models
                 ConnectionString = Config.ConnectionString,
                 DbType = DbType.SqlServer,
                 IsAutoCloseConnection = true,
-                ConfigureExternalServices = new ConfigureExternalServices()
+                ConfigureExternalServices = new ConfigureExternalServices()//Create ConfigureExternalServices.cs 
                 {
                     RazorService = new RazorService()
                 }
   });
- 
- db.DbFirst.UseRazorAnalysis(RazorFirst.DefaultRazorClassTemplate).CreateClassFile("c:\\Demo\\Razor\\");
+ var defaultTemplateString=RazorFirst.DefaultRazorClassTemplate;//Copy from self-modification
+ db.DbFirst.UseRazorAnalysis(defaultTemplateString).CreateClassFile("c:\\Demo\\Razor\\");
 
 ```
 ###### Create ConfigureExternalServices.cs (Nuget RazorEngine)
