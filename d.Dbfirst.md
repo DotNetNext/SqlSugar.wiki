@@ -187,7 +187,9 @@ namespace Models
  
  db.DbFirst.UseRazorAnalysis(RazorFirst.DefaultRazorClassTemplate).CreateClassFile("c:\\Demo\\Razor\\");
 
-//Nuget  RazorEngine
+```
+Create ConfigureExternalServices.cs
+```cs
 using RazorEngine;
 using RazorEngine.Templating;
 using System;
