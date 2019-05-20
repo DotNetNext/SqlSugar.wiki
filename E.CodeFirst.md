@@ -1,7 +1,7 @@
  Generating database tables based on entities
 
 # 1.Create datebase
-```
+```cs
 //if no exist create datebase SQLSUGAR4XTEST (bin/database/)
 db.DbMaintenance.CreateDatabase();
 ```
