@@ -1,5 +1,12 @@
  Generating database tables based on entities
 
+# 1.Create datebase
+```
+//if no exist create datebase SQLSUGAR4XTEST (bin/database/)
+db.DbMaintenance.CreateDatabase();
+```
+
+# 2.Create table
 ## SugarColumn attribute Description
 ```cs
 public class CodeFirstTable1
