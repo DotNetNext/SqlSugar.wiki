@@ -12,8 +12,8 @@ public  SqlSugarClient GetInstance()
     //Print sql
     db.Aop.OnLogExecuting = (sql, pars) =>
     {
-        Console.WriteLine(sql + "\r\n" + db.Utilities.SerializeObject(pars.ToDictionary(it => it.ParameterName, it => it.Value)));
-        Console.WriteLine();
+          Console.WriteLine(sql);
+          Console.WriteLine(string.Join(",", p?.Select(it => it.ParameterName + ":" + it.Value)));
     };
     return db;
 }
