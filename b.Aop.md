@@ -21,7 +21,24 @@ public  SqlSugarClient GetInstance()
 var db=GetInstance();
 db.Queryable<T>().ToList();//Will enter the event
 ```
-
+It can also be written like this
+```cs
+SqlSugarClient db = new SqlSugarClient(new ConnectionConfig()
+{
+    DbType = DbType.SqlServer,
+    ConnectionString = Config.ConnectionString,
+    InitKeyType = InitKeyType.Attribute,
+    IsAutoCloseConnection = true,
+    AopEvents = new AopEvents
+    {
+        OnLogExecuting = (sql, p) =>
+        {
+            Console.WriteLine(sql);
+            Console.WriteLine(string.Join(",", p?.Select(it => it.ParameterName + ":" + it.Value)));
+        }
+    }
+});
+```
 
 ## 2.Frequently used events
 ```
