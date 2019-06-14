@@ -35,6 +35,7 @@ db.CodeFirst.InitTables(typeof(CodeFirstTable1));//Create table
 | DecimalDigits| decimal(18,2) length=18,DecimalDigits=2 |
 | OracleSequenceName| Equivalent to identity column |
 |OldColumnName| Alert column name，Look at the following examples |
+|IndexGroupNameList|Create index,Look at the following examples|
  ```cs
 [SugarColumn( OldColumnName ="Name")]
 public string  NewName { get; set; }
