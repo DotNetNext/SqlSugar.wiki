@@ -36,11 +36,19 @@ db.CodeFirst.InitTables(typeof(CodeFirstTable1));//Create table
 | OracleSequenceName| Equivalent to identity column |
 |OldColumnName| Alert column name，Look at the following examples |
 |IndexGroupNameList|Create index,Look at the following examples|
+
+#### OldColumnName 
  ```cs
 [SugarColumn( OldColumnName ="Name")]
 public string  NewName { get; set; }
  ```
-
+#### IndexGroupNameList
+```cs
+[SqlSugar.SugarColumn(IndexGroupNameList = new string[] { "index1" })]
+public int V1 { get; set; }
+[SqlSugar.SugarColumn(IndexGroupNameList =new string[] { "index1" } )]
+public DateTime? V2 { get; set; }
+```
 
 
 ## SugarTable attribute Description
