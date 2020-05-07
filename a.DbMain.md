@@ -15,6 +15,7 @@ foreach (var table in tables)
 #### 2. APi
 | name | description | return type|
 | ------ | ------ | ------ |
+|GetDataBaseList| Get all database | List<string> |
 |GetViewInfoList|Get all views in the database|List<DbTableInfo>|
 |GetTableInfoList|Get all tables  in the database|List<DbTableInfo>|
 |GetColumnInfosByTableName | Get columnInfos By tableName---- |  List<DbColumnInfo>|
