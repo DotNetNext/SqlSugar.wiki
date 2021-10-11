@@ -27,7 +27,7 @@
   });
   //A&B
 ```
-
+## use case
 ```cs
   //create database object
      SqlSugarClient db = new SqlSugarClient(new ConnectionConfig(){
