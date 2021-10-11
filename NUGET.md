@@ -3,6 +3,6 @@
 
 |.net |.net core |
 |---------| ---------|
-|Install-Package sqlSugar |Install-Package sqlSugarCore|
+|Install-Package SqlSugar |Install-Package SqlSugarCore|
  
  
