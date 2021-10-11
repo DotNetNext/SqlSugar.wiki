@@ -27,3 +27,29 @@
   });
   //A&B
 ```
+
+```cs
+  //create database object
+     SqlSugarClient db = new SqlSugarClient(new ConnectionConfig(){
+           ConnectionString = "...", 
+           DbType = DbType.SqlServer,
+           IsAutoCloseConnection = true});
+      
+     //aop print sql
+     db.Aop.OnLogExecuting = (sql, pars) =>
+     {
+       Console.WriteLine(sql); 
+      }
+            
+     //Query
+     var list = db.Queryable<Student>().ToList();
+      
+     //Insert
+     db.Insertable(new Student() { SchoolId = 1, Name = "jack" }).ExecuteCommand();
+      
+     //Update
+     db.Updateable(new Student() { Id = 1, SchoolId = 2, Name = "jack2" }).ExecuteCommand();
+      
+     //Delete
+     db.Deleteable<Student>().Where(it => it.Id == 1).ExecuteCommand();
+```
