@@ -35,6 +35,7 @@
      SqlSugarClient db = new SqlSugarClient(new ConnectionConfig(){
            ConnectionString = "...", 
            DbType = DbType.SqlServer,
+           LanguageType= LanguageType.English ,
            IsAutoCloseConnection = true});
       
      //aop print sql
