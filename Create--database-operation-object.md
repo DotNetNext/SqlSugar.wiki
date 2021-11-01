@@ -4,7 +4,8 @@
  {
             ConnectionString = "Server=.xxxxx", 
             DbType = DbType.SqlServer,  
-            IsAutoCloseConnection = true 
+            IsAutoCloseConnection = true,
+            LanguageType= LanguageType.English 
  });
  ``` 
 ## Database operation object (Singleton , thread-safe)
@@ -13,7 +14,8 @@
  {
             ConnectionString = "Server=.xxxxx", 
             DbType = DbType.SqlServer, 
-            IsAutoCloseConnection = true  
+            IsAutoCloseConnection = true,
+            LanguageType= LanguageType.English   
  },
   db=> {
       // A Global configuration
