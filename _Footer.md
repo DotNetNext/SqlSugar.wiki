@@ -23,6 +23,7 @@ SqlSugarClient Db = new SqlSugarClient(new ConnectionConfig()
 {  
     ConnectionString = "datasource=demo.db",  
     DbType = DbType.Sqlite,  
+    LanguageType=LanguageType.English,
     IsAutoCloseConnection = true  
 },  
 db => {  
@@ -84,6 +85,7 @@ services.AddScoped<ISqlSugarClient>(s =>
         DbType = SqlSugar.DbType.Sqlite,
         ConnectionString = "DataSource=sqlsugar-dev.db",
         IsAutoCloseConnection = true,
+        LanguageType=LanguageType.English 
     },
     db =>
     {
@@ -157,7 +159,8 @@ public class SqlSugarHelper // Cannot be a generic class
     {
         ConnectionString = "datasource=demo.db", // Connection string
         DbType = DbType.Sqlite, // Database type
-        IsAutoCloseConnection = true // If not set to true, manual close is required
+        IsAutoCloseConnection = true ,// If not set to true, manual close is required
+        LanguageType=LanguageType.English
     },
     db => {
         // (A) Global effect configuration point, generally used for AOP and program startup configurations, effective for all contexts
