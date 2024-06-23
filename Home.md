@@ -1,3 +1,11 @@
+# Nuget 
+
+|.net framework| .net core |
+|---------| ---------|
+|Install-Package SqlSugar |Install-Package SqlSugarCore|
+ 
+ 
+
 # Object Description
 We can operate the database through SqlSugarClient or SqlSugarScope, both of which have the same APIs but different modes.
 
