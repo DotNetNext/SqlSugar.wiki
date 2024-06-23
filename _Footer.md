@@ -15,58 +15,52 @@ Note: It can only be used as a singleton. Continuously creating new objects is n
 
 1. Native Mode: SqlSugarClient
 1.1.1 Complete Example
-<html>
-<body>
-<!--StartFragment-->
-  | using SqlSugar;
--- | --
-  |  
-  | // Create a database object (ensure thread safety by creating a new instance each time, similar to EF and Dappper)
-  | SqlSugarClient Db = new SqlSugarClient(new ConnectionConfig()
-  | {
-  | ConnectionString = "datasource=demo.db",
-  | DbType = DbType.Sqlite,
-  | IsAutoCloseConnection = true
-  | },
-  | db => {
-  | db.Aop.OnLogExecuting = (sql, pars) =>
-  | {
-  | // Get the native SQL (recommended for version 5.1.4.63 and above, good performance)
-  | Console.WriteLine(UtilMethods.GetNativeSql(sql, pars));
-  | // Get the non-parameterized SQL (affects performance, especially for large SQLs with many parameters, use for debugging)
-  | // Console.WriteLine(UtilMethods.GetSqlString(DbType.SqlServer, sql, pars))
-  | };
-  | // Note: For multi-tenancy, set as many as you need
-  | // db.GetConnection(i).Aop
-  | });
-  |  
-  | // Create a database (not supported by Dameng and Oracle)
-  | Db.DbMaintenance.CreateDatabase();
-  |  
-  | // Create tables (refer to the documentation for migration)
-  | Db.CodeFirst.InitTables<Student>(); // Supported by all databases
-  |  
-  | // Query all records from the table
-  | var list = Db.Queryable<Student>().ToList();
-  |  
-  | // Insert
-  | Db.Insertable(new Student() { SchoolId = 1, Name = "jack" }).ExecuteCommand();
-  |  
-  | // Update
-  | Db.Updateable(new Student() { Id = 1, SchoolId = 2, Name = "jack2" }).ExecuteCommand();
-  |  
-  | // Delete
-  | Db.Deleteable<Student>().Where(it => it.Id == 1).ExecuteCommand();
-  |  
-  | // Entity class that matches the database structure
-  | public class Student
-  | {
-  | [SugarColumn(IsPrimaryKey = true, IsIdentity = true)]
-  | public int Id { get; set; }
-  | public int? SchoolId { get; set; }
-  | public string? Name { get; set; }
-  | }
-
-<!--EndFragment-->
-</body>
-</html>
+```cs
+using SqlSugar;  
+  
+// Create a database object (ensure thread safety by creating a new instance each time, similar to EF and Dappper)  
+SqlSugarClient Db = new SqlSugarClient(new ConnectionConfig()  
+{  
+    ConnectionString = "datasource=demo.db",  
+    DbType = DbType.Sqlite,  
+    IsAutoCloseConnection = true  
+},  
+db => {  
+    db.Aop.OnLogExecuting = (sql, pars) =>  
+    {  
+        // Get the native SQL (recommended for version 5.1.4.63 and above, good performance)  
+        Console.WriteLine(UtilMethods.GetNativeSql(sql, pars));  
+        // Get the non-parameterized SQL (affects performance, especially for large SQLs with many parameters, use for debugging)  
+        // Console.WriteLine(UtilMethods.GetSqlString(DbType.SqlServer, sql, pars))  
+    };  
+    // Note: For multi-tenancy, set as many as you need  
+    // db.GetConnection(i).Aop  
+});  
+  
+// Create a database (not supported by Dameng and Oracle)  
+Db.DbMaintenance.CreateDatabase();  
+  
+// Create tables (refer to the documentation for migration)  
+Db.CodeFirst.InitTables<Student>(); // Supported by all databases  
+  
+// Query all records from the table  
+var list = Db.Queryable<Student>().ToList();  
+  
+// Insert  
+Db.Insertable(new Student() { SchoolId = 1, Name = "jack" }).ExecuteCommand();  
+  
+// Update  
+Db.Updateable(new Student() { Id = 1, SchoolId = 2, Name = "jack2" }).ExecuteCommand();  
+  
+// Delete  
+Db.Deleteable<Student>().Where(it => it.Id == 1).ExecuteCommand();  
+  
+// Entity class that matches the database structure  
+public class Student  
+{  
+    [SugarColumn(IsPrimaryKey = true, IsIdentity = true)]  
+    public int Id { get; set; }  
+    public int? SchoolId { get; set; }  
+    public string? Name { get; set; }  
+}
+```
