@@ -14,7 +14,7 @@ Medium to High Performance: Friendly to beginners, it can solve all thread safet
 Note: It can only be used as a singleton. Continuously creating new objects is not recommended as it can lead to memory and thread issues. Detailed explanation of these issues.
 
 # 1. Native Mode: SqlSugarClient
-1.1.1 Complete Example
+### 1.1 Complete Example
 ```cs
 using SqlSugar;  
   
@@ -68,7 +68,7 @@ Demo
 [SqlSugarClient_Demo.zip](https://www.donet5.com/_theme/ueditor/utf8-net/net/upload/file/20240304/6384511406385515609529570.zip)
 
 
-1.2 Using IOC in Native Mode
+### 1.2 Using IOC in Native Mode
 In this section, we will use SqlSugarClient with the Scope dependency injection pattern.
 
 ```cs
@@ -118,3 +118,79 @@ public class MyClass
 }
 ```
 This configuration ensures that SqlSugarClient is properly registered and available for dependency injection throughout your application.
+# 2. Singleton Pattern: SqlSugarScope
+### 2.1 Complete Example
+SqlSugarScope should be used in singleton mode, with two configuration cycles:
+
+(A) Global Effect
+
+(B) Current Context Effect
+
+```cs
+using SqlSugar;
+
+// Create database
+SqlSugarHelper.Db.DbMaintenance.CreateDatabase(); // Dameng and Oracle do not support database creation
+
+// Create table (refer to migration documentation)
+SqlSugarHelper.Db.CodeFirst.InitTables<Student>(); // Supported by all databases
+
+// Query all rows from the table
+var list = SqlSugarHelper.Db.Queryable<Student>().ToList();
+
+// Insert
+SqlSugarHelper.Db.Insertable(new Student() { SchoolId = 1, Name = "jack" }).ExecuteCommand();
+
+// Update
+SqlSugarHelper.Db.Updateable(new Student() { Id = 1, SchoolId = 2, Name = "jack2" }).ExecuteCommand();
+
+// Delete
+SqlSugarHelper.Db.Deleteable<Student>().Where(it => it.Id == 1).ExecuteCommand();
+
+public class SqlSugarHelper // Cannot be a generic class
+{
+    // Instructions for multi-database usage:
+    // For fixed multiple databases, you can pass new SqlSugarScope(List<ConnectionConfig>, db => {}). See the documentation on multi-tenancy.
+    // For variable multiple databases, refer to the SaaS sub-database documentation.
+    // Use singleton pattern
+    public static SqlSugarScope Db = new SqlSugarScope(new ConnectionConfig()
+    {
+        ConnectionString = "datasource=demo.db", // Connection string
+        DbType = DbType.Sqlite, // Database type
+        IsAutoCloseConnection = true // If not set to true, manual close is required
+    },
+    db => {
+        // (A) Global effect configuration point, generally used for AOP and program startup configurations, effective for all contexts
+        // Debugging SQL event, can be removed
+        db.Aop.OnLogExecuting = (sql, pars) =>
+        {
+            // Recommended to get native SQL, performance is OK for version 5.1.4.63
+            Console.WriteLine(UtilMethods.GetNativeSql(sql, pars));
+
+            // Get non-parameterized SQL, affects performance especially with large SQL and many parameters, use for debugging
+            // Console.WriteLine(UtilMethods.GetSqlString(DbType.SqlServer, sql, pars))
+        };
+
+        // Add multiple configurations below
+        // db.Ado.IsDisableMasterSlaveSeparation = true;
+
+        // Note: For multi-tenancy, configure as many as needed
+        // db.GetConnection(i).Aop
+    });
+}
+
+// Entity class matching the database structure
+public class Student
+{
+    // Add IsIdentity if data is auto-increment
+    // Add IsPrimaryKey if database is primary key
+    // Note: Both attributes must be consistent with the database
+    [SugarColumn(IsPrimaryKey = true, IsIdentity = true)]
+    public int Id { get; set; }
+    public int? SchoolId { get; set; }
+    public string? Name { get; set; }
+}
+```
+Verify Singleton Success
+SqlSugarHelper.Db.HasCode(); // Check if the hash code remains the same after service startup, indicating success
+For IOC, directly copying the demo ensures verification is not needed.
