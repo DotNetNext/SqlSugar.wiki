@@ -197,3 +197,41 @@ public class Student
 Verify Singleton Success
 SqlSugarHelper.Db.HasCode(); // Check if the hash code remains the same after service startup, indicating success
 For IOC, directly copying the demo ensures verification is not needed.
+
+# Setting Timeouts
+Setting Timeout Duration
+```cs
+// SQL command timeout
+o.CommandTimeOut = 30; // in seconds
+
+
+// Connection timeout
+// Add "Connection Timeout=10" to the connection string for db.Open. The default is 30 seconds, in seconds.
+```
+
+# Verifying Connection Success
+Returns true if the database connection is successful:
+ ```cs
+db.Ado.IsValidConnection();
+Long Connection Usage (Three Methods)
+Long connection within a transaction
+```
+Manual release mode as a long connection (not recommended as it requires manual release)
+Automatic release mode: Without using a transaction, we can achieve a long connection using OpenAlways.
+```cs
+// Version 5.0.6.3
+using (db.Ado.OpenAlways()) 
+{
+    db.Queryable...
+    db.Insertable...
+    // For example, temporary tables that are effective for the current session require a long connection; otherwise, they cannot be accessed after creation.
+}
+```
+# Configuring Minimum Date
+It is recommended to use the default setting to avoid errors with multiple database types. However, you can also enforce a custom setting.
+```cs
+db.CurrentConnectionConfig.MoreSettings = new ConnMoreSettings
+{
+    DbMinDate = DateTime.MinValue // The default minimum date is 1900-01-01 00:00:00.000
+};
+```
