@@ -216,10 +216,9 @@ db.Ado.IsValidConnection();
 Long Connection Usage (Three Methods)
 Long connection within a transaction
 ```
-Manual release mode as a long connection (not recommended as it requires manual release)
-Automatic release mode: Without using a transaction, we can achieve a long connection using OpenAlways.
+# long connection
 ```cs
-// Version 5.0.6.3
+// Transactions can also be used to implement long links
 using (db.Ado.OpenAlways()) 
 {
     db.Queryable...
