@@ -66,3 +66,55 @@ public class Student
 ```
 Demo
 [SqlSugarClient_Demo.zip](https://www.donet5.com/_theme/ueditor/utf8-net/net/upload/file/20240304/6384511406385515609529570.zip)
+
+
+1.2 Using IOC in Native Mode
+In this section, we will use SqlSugarClient with the Scope dependency injection pattern.
+
+```cs
+// Register context: You can obtain IOC objects in AOP. If there is an existing framework like Furion, this line can be omitted.
+services.AddHttpContextAccessor();
+
+// Register SqlSugar using AddScoped
+services.AddScoped<ISqlSugarClient>(s =>
+{
+    // Use SqlSugarClient with Scoped
+    SqlSugarClient sqlSugar = new SqlSugarClient(new ConnectionConfig()
+    {
+        DbType = SqlSugar.DbType.Sqlite,
+        ConnectionString = "DataSource=sqlsugar-dev.db",
+        IsAutoCloseConnection = true,
+    },
+    db =>
+    {
+        // This will be executed for each context
+            
+        // Obtain IOC objects without requiring the same context
+        // var log = s.GetService<Log>();
+                
+        // Obtain IOC objects requiring the same context
+        // var appService = s.GetService<IHttpContextAccessor>();
+        // var log = appService?.HttpContext?.RequestServices.GetService<Log>();
+                 
+        db.Aop.OnLogExecuting = (sql, pars) =>
+        {
+            // Logging or other logic here
+        };
+    });
+    return sqlSugar;
+});
+ 
+ 
+public class MyClass
+{
+    private readonly ISqlSugarClient _db;
+
+    public MyClass(ISqlSugarClient db)
+    {
+        _db = db;
+    }
+
+    // Your methods using _db here
+}
+```
+This configuration ensures that SqlSugarClient is properly registered and available for dependency injection throughout your application.
