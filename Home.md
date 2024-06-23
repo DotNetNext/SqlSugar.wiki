@@ -1,3 +1,5 @@
+# SqlSugar 
+SqlSugar boasts exceptional performance, with built-in support for batch processing and pagination. It is a multi-database ORM with a robust underlying architecture. Unlike Entity Framework (EF), which primarily supports a single database with third-party extensions for additional databases, SqlSugar is inherently designed for multiple databases. Each database function in SqlSugar adheres to a standard, eliminating the need to manage differences between functions manually. In areas such as multi-database transactions, database and table creation, SqlSugar is more powerful. It supports multiple databases automatically without requiring commands or setting field type. Additionally, all operations in SqlSugar are ready to use out-of-the-box, without the need for design patterns, making it particularly suitable for rapid development needs.
 # Nuget 
 
 |.net framework| .net core |
