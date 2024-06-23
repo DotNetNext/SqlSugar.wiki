@@ -197,7 +197,9 @@ public class Student
     public string? Name { get; set; }
 }
 ```
+
 [SqlSugarScopeDemo.rar](https://www.donet5.com/_theme/ueditor/utf8-net/net/upload/file/20240304/6384511299018450954416995.rar)
+
 Verify Singleton Success
 SqlSugarHelper.Db.HasCode(); // Check if the hash code remains the same after service startup, indicating success
 For IOC, directly copying the demo ensures verification is not needed.
