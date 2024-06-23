@@ -64,3 +64,5 @@ public class Student
     public string? Name { get; set; }  
 }
 ```
+Demo
+[SqlSugarClient_Demo.zip](https://www.donet5.com/_theme/ueditor/utf8-net/net/upload/file/20240304/6384511406385515609529570.zip)
