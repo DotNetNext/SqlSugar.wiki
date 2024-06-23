@@ -1,8 +1,11 @@
 # Object Description
 We can operate the database through SqlSugarClient or SqlSugarScope, both of which have the same APIs but different modes.
 
+
 (1) SqlSugarClient: Native Mode to Access the Database
+
 (2) SqlSugarScope: Singleton Mode to Access the Database
+
 ## SqlSugarClient
 High Performance: Its usage is similar to Dapper, Ado, and EF. It cannot be used as a singleton. Each context requires a new object, ensuring ultra-high performance. Improper usage may lead to occasional errors. Create a new object through IOC or db.CopyNew() to avoid using the same object in multiple contexts. Detailed explanation of thread issues when using as a singleton.
 
@@ -194,6 +197,7 @@ public class Student
     public string? Name { get; set; }
 }
 ```
+[SqlSugarScopeDemo.rar](https://www.donet5.com/_theme/ueditor/utf8-net/net/upload/file/20240304/6384511299018450954416995.rar)
 Verify Singleton Success
 SqlSugarHelper.Db.HasCode(); // Check if the hash code remains the same after service startup, indicating success
 For IOC, directly copying the demo ensures verification is not needed.
