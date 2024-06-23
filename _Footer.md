@@ -13,7 +13,7 @@ Medium to High Performance: Friendly to beginners, it can solve all thread safet
 
 Note: It can only be used as a singleton. Continuously creating new objects is not recommended as it can lead to memory and thread issues. Detailed explanation of these issues.
 
-1. Native Mode: SqlSugarClient
+# 1. Native Mode: SqlSugarClient
 1.1.1 Complete Example
 ```cs
 using SqlSugar;  
