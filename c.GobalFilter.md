@@ -3,7 +3,7 @@ The purpose of the global filter is to set a query condition, when you query the
 
 Application scenario: Filtering fake deleted data For example, isdelete=false is added to the end of each query
 
-# 2、 table filter (recommended)
+# 2、 table filte 
 ### 2.1 Manually Adding Filters
 Add filters by entity, and all Queryable operations for that entity take effect
 ```cs
