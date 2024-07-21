@@ -24,6 +24,12 @@ Question: Why is creating a new object efficient? Because a new C# object doesn'
 ## SqlSugarScope
 Medium to High Performance: Friendly to beginners, it can solve all thread safety issues except for asynchronous operations while maintaining good performance. Its principle is implemented through AsyncLocal. For asynchronous concurrent operations like Task.WhenAll or when not writing await, use db.CopyNew() to ensure thread safety.
 
+Both the normal API and the proper use of async automatically handle threading issues, the principle being the AsyncLocal implementation. But there are a few things you need to know about thread safety
+1. TaskWhenAll and scheduled tasks
+```cs
+var newDb=db.CopyNew();
+```
+
 Note: It can only be used as a singleton. Continuously creating new objects is not recommended as it can lead to memory and thread issues. Detailed explanation of these issues.
 
 # 1. Native Mode: SqlSugarClient
