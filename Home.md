@@ -25,6 +25,7 @@ Question: Why is creating a new object efficient? Because a new C# object doesn'
 Medium to High Performance: Friendly to beginners, it can solve all thread safety issues except for asynchronous operations while maintaining good performance. Its principle is implemented through AsyncLocal. For asynchronous concurrent operations like Task.WhenAll or when not writing await, use db.CopyNew() to ensure thread safety.
 
 Both the normal API and the proper use of async automatically handle threading issues, the principle being the AsyncLocal implementation. But there are a few things you need to know about thread safety
+Special cases require CopyNew to handle threads
 1. TaskWhenAll
 2. scheduled tasks
 ```cs
